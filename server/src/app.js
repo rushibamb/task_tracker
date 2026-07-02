@@ -32,6 +32,13 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/tasks', taskRoutes);
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Task Tracker API is running 🚀",
+    version: "1.0.0"
+  });
+});
 
 app.use((req, res) => {
   res.status(404).json({

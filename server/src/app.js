@@ -1,52 +1,76 @@
-import express from 'express';
-import cors from 'cors';
-import helmet from 'helmet';
-import morgan from 'morgan';
-import taskRoutes from './routes/taskRoutes.js';
-import errorMiddleware from './middlewares/errorMiddleware.js';
+import express from "express";
+import cors from "cors";
+import helmet from "helmet";
+import morgan from "morgan";
+
+import taskRoutes from "./routes/taskRoutes.js";
+import errorMiddleware from "./middlewares/errorMiddleware.js";
 
 const app = express();
 
+// =============================
+// Middlewares
+// =============================
 app.use(helmet());
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
     credentials: true,
   })
 );
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-if (process.env.NODE_ENV !== 'production') {
-  app.use(morgan('dev'));
-} else {
-  app.use(morgan('combined'));
-}
+app.use(
+  morgan(process.env.NODE_ENV === "production" ? "combined" : "dev")
+);
 
-app.get('/api/health', (req, res) => {
+// =============================
+// Root Route
+// =============================
+app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
-    message: 'Task Tracker API is running',
+    message: "🚀 Task Tracker API is running",
+    version: "1.0.0",
+    endpoints: {
+      health: "/api/health",
+      tasks: "/api/tasks",
+    },
+  });
+});
+
+// =============================
+// Health Check
+// =============================
+app.get("/api/health", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "API is healthy",
     timestamp: new Date().toISOString(),
   });
 });
 
-app.use('/api/tasks', taskRoutes);
-app.get("/", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "Task Tracker API is running 🚀",
-    version: "1.0.0"
-  });
-});
+// =============================
+// API Routes
+// =============================
+app.use("/api/tasks", taskRoutes);
 
-app.use((req, res) => {
+// =============================
+// 404 Handler
+// =============================
+app.use("*", (req, res) => {
   res.status(404).json({
     success: false,
     message: `Route ${req.originalUrl} not found`,
   });
 });
 
+// =============================
+// Global Error Handler
+// =============================
 app.use(errorMiddleware);
 
 export default app;

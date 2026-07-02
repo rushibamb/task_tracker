@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Task Tracker — MERN Stack Application
 
 A production-ready full-stack task management application built with the MERN stack. Features a modern SaaS-style dashboard with CRUD operations, search, filtering, sorting, pagination, and real-time UI updates.
@@ -122,3 +123,7 @@ See [server/README.md](./server/README.md) for full API documentation.
 ## License
 
 MIT
+=======
+# task-tracker
+A modern full-stack Task Tracker built with the MERN Stack featuring CRUD operations, REST APIs, MongoDB integration, responsive UI, filtering, sorting, and real-time task management.
+>>>>>>> c72f18769b9e59c254f72869499b53d36baad1e4
